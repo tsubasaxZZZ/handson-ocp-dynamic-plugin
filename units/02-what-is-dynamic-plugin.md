@@ -6,7 +6,7 @@
 
 dynamic plugin は、**OpenShift の Web コンソールに、あとから画面を足すための仕組み**です。
 
-コンソール本体は Red Hat が作って配布しているので、利用者が中身を書き換えることはできません。そこで、コンソールは「外から部品を受け取って、決められた場所に差し込む」口を用意しています。この口を **拡張ポイント**（extension point）と呼び、差し込む部品の集まりを **dynamic plugin** と呼びます。
+コンソール本体は Red Hat が作って配布しているので、利用者が中身を書き換えることはできません。そこで、コンソールは「外から部品を受け取って、決められた場所に差し込む」口を用意しています。この口の種類を **拡張タイプ**（extension type）と呼び、差し込む部品の集まりを **dynamic plugin** と呼びます。
 
 身近な例として、次の画面はどれも dynamic plugin です。
 
@@ -20,7 +20,7 @@ dynamic plugin は、**OpenShift の Web コンソールに、あとから画面
 
 ## 何ができるか
 
-| 拡張ポイントの例 | できること |
+| 拡張タイプの例 | できること |
 |---|---|
 | `console.page/route` | 新しいページを足す |
 | `console.navigation/href` | 左のメニューに項目を足す |
@@ -28,7 +28,7 @@ dynamic plugin は、**OpenShift の Web コンソールに、あとから画面
 | `console.action/provider` | リソースの「アクション」メニューに操作を足す |
 | `console.dashboards/card` | 概要ダッシュボードにカードを足す |
 
-拡張ポイントは 100 種類近くあります。一覧は、SDK の[拡張ポイントのドキュメント](https://github.com/openshift/console/blob/main/frontend/packages/console-dynamic-plugin-sdk/docs/console-extensions.md)にあります。
+拡張タイプは、4.22 の SDK で 78 種類あります。一覧は、SDK の[拡張タイプのドキュメント](https://github.com/openshift/console/blob/main/frontend/packages/console-dynamic-plugin-sdk/docs/console-extensions.md)にあります。
 
 ## どうやって読み込まれるか
 
@@ -45,7 +45,7 @@ dynamic plugin は、**OpenShift の Web コンソールに、あとから画面
         │
         ▼
 ④ コンソールが Service から plugin-manifest.json を取り、ブラウザに渡す
-   （「どの拡張ポイントに、どのモジュールを差し込むか」が書いてある）
+   （「どの拡張タイプに、どのモジュールを差し込むか」が書いてある）
         │
         ▼
 ⑤ 差し込む場所が表示されたとき、ブラウザがプラグインの JavaScript を取ってきて動かす
@@ -79,7 +79,7 @@ dynamic plugin は、**OpenShift の Web コンソールに、あとから画面
 
 ## このユニットのまとめ
 
-- dynamic plugin は、コンソールの拡張ポイントに部品を差し込む仕組みで、Red Hat の製品の画面もこれで作られている。
+- dynamic plugin は、コンソールの拡張タイプに部品を差し込む仕組みで、Red Hat の製品の画面もこれで作られている。
 - プラグインのコードはブラウザで動き、Pod は静的ファイルを配るだけ。
 - 読み込ませるには、ConsolePlugin リソースと Console の `spec.plugins` への登録が要る。
 - React などはコンソールと共有し、データへのアクセスはログインしている人の権限で行う。

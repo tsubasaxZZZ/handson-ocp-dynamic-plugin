@@ -12,7 +12,7 @@ OpenShift の Web コンソールに、自分の画面を足す方法を学び�
 
 - dynamic plugin がコンソールに読み込まれる仕組みを説明できる
 - プラグインのプロジェクト（`package.json`、TypeScript、webpack、Dockerfile）を一から作れる
-- 拡張ポイントを使って、リソースの詳細画面にタブを足せる
+- 拡張タイプを使って、リソースの詳細画面にタブを足せる
 - `useK8sWatchResource` で Kubernetes のリソースを取り、画面に出せる
 - `usePrometheusPoll` で Prometheus の指標を取り、画面に出せる
 - プラグインのイメージを作り（クラスタの中、または手元で）、コンソールに登録・削除できる

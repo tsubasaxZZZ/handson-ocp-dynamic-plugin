@@ -8,7 +8,7 @@
 
 学んだこと：
 
-- dynamic plugin は、コンソールの**拡張ポイント**に部品を差し込む仕組み。コードはブラウザで動き、Pod は静的ファイルを配るだけ。
+- dynamic plugin は、コンソールの**拡張タイプ**に部品を差し込む仕組み。コードはブラウザで動き、Pod は静的ファイルを配るだけ。
 - プラグインの中身は、`package.json` の `exposedModules`、`console-extensions.json` の `$codeRef`、コンポーネントの 3 つが**公開名**でつながってできている。
 - ビルドは「tsc で型チェック → swc で変換 → webpack と ConsoleRemotePlugin でまとめる」。手元で確かめ、配るイメージは `package-lock.json` どおりに作る（作る場所はオプションで選ぶ）。
 - 配置は「ImageStream → Deployment（nginx）→ Service（HTTPS）→ ConsolePlugin → Console の `spec.plugins`」。イメージの作り方は 2 通りある（オプション1：BuildConfig でクラスタ内ビルド／オプション2：手元でビルドして内部レジストリへ push）。
@@ -67,6 +67,6 @@ rm -rf ~/handson-plugin
 
 - [OpenShift Container Platform 4.22 ドキュメント：Web console → Dynamic plugins](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html-single/web_console/index)
 - [console-plugin-template（release-4.22 ブランチ）](https://github.com/openshift/console-plugin-template/tree/release-4.22)
-- [SDK：拡張ポイントの一覧](https://github.com/openshift/console/blob/main/frontend/packages/console-dynamic-plugin-sdk/docs/console-extensions.md)
+- [SDK：拡張タイプの一覧](https://github.com/openshift/console/blob/main/frontend/packages/console-dynamic-plugin-sdk/docs/console-extensions.md)
 - [SDK：API の一覧](https://github.com/openshift/console/blob/main/frontend/packages/console-dynamic-plugin-sdk/docs/api.md)
 - [PatternFly 6](https://www.patternfly.org/)（[Card](https://www.patternfly.org/components/card)、[Description list](https://www.patternfly.org/components/description-list)）

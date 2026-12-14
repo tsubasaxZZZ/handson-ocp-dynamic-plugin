@@ -139,7 +139,7 @@
 
    | 項目 | 意味 |
    |---|---|
-   | `exposedModules={}` | 外に公開するモジュールの一覧。**この演習ではまだ空**にしておき、ユニット 6 で拡張ポイントと一緒に足す（理由はタスク 6）。`--json` は「値を文字列ではなく JSON の `{}` として書く」 |
+   | `exposedModules={}` | 外に公開するモジュールの一覧。**この演習ではまだ空**にしておき、ユニット 6 で宣言と一緒に足す（理由はタスク 6）。`--json` は「値を文字列ではなく JSON の `{}` として書く」 |
    | `dependencies[@console/pluginAPI]` | 「コンソール 4.22 以降で動く」という宣言。名前に `/` を含むので `[ ]` で囲む |
 
 4. できた `package.json` を確かめます。
@@ -290,13 +290,13 @@ module.exports = {
 };
 ```
 
-## タスク 6：空の拡張ポイントとコンポーネントを置く
+## タスク 6：空の宣言とコンポーネントを置く
 
 この演習では、まだ何も差し込みません。
 
 - `console-extensions.json` は空の配列にします。
 - `src/HandsonTab.tsx` には、中身の無いコンポーネントを置きます。tsc は、`src` に TypeScript のファイルが 1 つも無いとエラーになるためです。
-- このコンポーネントは、**まだ公開しません**（`exposedModules` は空）。ConsoleRemotePlugin は、「公開したのに、どの拡張ポイントからも使われていないモジュール」をエラーにします（`Exposed module '…' is not referenced by any extension`）。公開は、拡張ポイントを書くユニット 6 で一緒に行います。
+- このコンポーネントは、**まだ公開しません**（`exposedModules` は空）。ConsoleRemotePlugin は、「公開したのに、どの宣言からも使われていないモジュール」をエラーにします（`Exposed module '…' is not referenced by any extension`）。公開は、宣言を書くユニット 6 で一緒に行います。
 
 1. `console-extensions.json` を作ります（空の配列）。
 

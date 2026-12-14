@@ -10,7 +10,7 @@ OpenShift の Web コンソールは、**dynamic plugin** という仕組みで�
 
 | 表示する情報 | どこから取るか | 学ぶもの |
 |---|---|---|
-| VM の名前 | タブに渡される VM そのもの | 拡張ポイントとコンポーネント |
+| VM の名前 | タブに渡される VM そのもの | 拡張タイプとコンポーネント |
 | 状態・載っているノード・ゲスト OS | Kubernetes（VirtualMachineInstance） | `useK8sWatchResource` |
 | CPU 使用量（5 分平均） | Prometheus | `usePrometheusPoll` |
 
