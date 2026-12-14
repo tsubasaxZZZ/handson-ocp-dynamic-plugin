@@ -127,6 +127,6 @@ export default HandsonTab;
 | タブを押すと真っ白 | ブラウザの開発者ツールのコンソールにエラーが出る。`export default` を忘れていないか、`$codeRef` と `exposedModules` の名前が一致しているか確かめる |
 | ビルドが `error TS2532: Object is possibly 'undefined'` で止まる | `?.` の付け忘れ |
 | ビルドが `Exposed module 'HandsonTab' is not referenced by any extension` で止まる | `console-extensions.json` の `$codeRef` と `exposedModules` の名前が一致しているか確かめる |
-| どうしても進まない | `solution/step1/` の `package.json` と `console-extensions.json` を `~/handson-plugin/` に、`HandsonTab.tsx` を `~/handson-plugin/src/` にコピーする |
+| どうしても進まない | タスク 1 の `npm pkg set consolePlugin.exposedModules.HandsonTab=./HandsonTab` を実行し、`solution/step1/` の `console-extensions.json` を `~/handson-plugin/` に、`HandsonTab.tsx` を `~/handson-plugin/src/` にコピーする（`package.json` はコピーしない。版は `package-lock.json` と合わせてユニット 4 のものを使う） |
 
 次のユニット：[7. useK8sWatchResource で Kubernetes のデータを取る](07-use-k8s-watch-resource.md)

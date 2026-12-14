@@ -31,8 +31,9 @@ jobs:
           case "${{ matrix.step }}" in
             step0) ;;
             *)
-              # ユニット 6 で変える 3 ファイル（step1〜3 の共通）
-              cp solution/step1/package.json solution/step1/console-extensions.json "$work/"
+              # ユニット 6 で変えるもの（step1〜3 の共通）。package.json はタスク 1 と同じく npm pkg set で変える
+              (cd "$work" && npm pkg set consolePlugin.exposedModules.HandsonTab=./HandsonTab)
+              cp solution/step1/console-extensions.json "$work/"
               cp solution/step1/HandsonTab.tsx "$work/src/"
               # step2、step3 はタブの中身だけを差し替える
               if [ "${{ matrix.step }}" != step1 ]; then

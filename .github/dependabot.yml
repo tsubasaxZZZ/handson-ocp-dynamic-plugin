@@ -4,7 +4,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    # package-lock.json があるのは step0 だけ。step1 の package.json は step0 の lock を前提にしている
+    # 依存の版を書いているのは step0 だけ（step1〜3 は step0 にファイルを重ねるだけ）
     directory: /solution/step0
     schedule:
       interval: monthly

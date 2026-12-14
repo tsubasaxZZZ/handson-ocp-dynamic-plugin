@@ -50,7 +50,7 @@ README.md      このページ
 units/         各ユニット
 solution/
   step0/       ユニット 4 の完成形（プロジェクト一式）
-  step1/       ユニット 6 で変える 3 ファイル（package.json / console-extensions.json / HandsonTab.tsx）
+  step1/       ユニット 6 で変える 2 ファイル（console-extensions.json / HandsonTab.tsx）。package.json はユニット 6 のタスク 1 の npm pkg set で変える
   step2/       ユニット 8 の src/HandsonTab.tsx
   step3/       ユニット 10 の src/HandsonTab.tsx
 ```
