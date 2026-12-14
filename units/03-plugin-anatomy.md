@@ -8,7 +8,7 @@
 handson-plugin/
   ── プラグインの中身 ──────────────────────────────
   package.json             依存パッケージ / ビルドのコマンド / プラグインの定義
-  console-extensions.json  どの拡張ポイントに、何を差し込むか
+  console-extensions.json  どの拡張タイプに、何を差し込むか
   src/HandsonTab.tsx       差し込む画面（React のコンポーネント）
   ── ビルドの設定 ──────────────────────────────────
   tsconfig.json            TypeScript の型チェックの設定
@@ -40,7 +40,7 @@ package.json                          console-extensions.json
 
 | ファイル | 決めていること |
 |---|---|
-| `package.json` の `consolePlugin` | プラグインの名前。そして「`src/HandsonTab.tsx` を `HandsonTab` という名前で外に公開する」（`exposedModules`）。公開したモジュールは、どれかの拡張ポイントから `$codeRef` で使われていないとビルドがエラーになる |
+| `package.json` の `consolePlugin` | プラグインの名前。そして「`src/HandsonTab.tsx` を `HandsonTab` という名前で外に公開する」（`exposedModules`）。公開したモジュールは、どれかの宣言から `$codeRef` で使われていないとビルドがエラーになる |
 | `console-extensions.json` | 「VM の詳細画面にタブを足し、中身は `HandsonTab` を使う」（`$codeRef` で公開名を指す） |
 | `src/HandsonTab.tsx` | タブの中身。`export default` したものが使われる |
 
@@ -54,7 +54,7 @@ console-extensions.json ──────────────────�
 package.json の consolePlugin ───────────────────┘          │
                                                             ▼
                                        dist/
-                                         plugin-manifest.json   拡張ポイントの一覧
+                                         plugin-manifest.json   宣言の一覧
                                          plugin-entry.js        入口
                                          exposed-HandsonTab-chunk-….js  公開したモジュール
 ```
