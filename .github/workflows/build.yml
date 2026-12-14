@@ -15,9 +15,9 @@ jobs:
       matrix:
         step: [step0, step1, step2, step3]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm

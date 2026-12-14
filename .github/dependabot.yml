@@ -21,6 +21,9 @@ updates:
       - dependency-name: "i18next"
       - dependency-name: "@patternfly/*"
       - dependency-name: "@openshift-console/*"
+      # 共有している react-i18next が typescript ^5 までしか受けつけない
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
       # 1.16 系はビルドに使う UBI9 のイメージで動かなかった（ユニット 4）
       - dependency-name: "@swc/core"
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
