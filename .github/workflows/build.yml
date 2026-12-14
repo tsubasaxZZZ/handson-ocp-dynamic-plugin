@@ -1,0 +1,51 @@
+# solution/ の完成形がビルドできるかを確かめる。
+# step0 に、step1〜3 で変えるファイルを順に重ねて、それぞれ npm ci と npm run build を流す。
+# 確かめるのはビルド（型チェックと webpack）まで。コンソールの中で動くかは見ない。
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        step: [step0, step1, step2, step3]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: solution/step0/package-lock.json
+
+      - name: step0 に、この step で変えるファイルを重ねる
+        run: |
+          set -eu
+          work="$RUNNER_TEMP/work"
+          cp -r solution/step0 "$work"
+          case "${{ matrix.step }}" in
+            step0) ;;
+            *)
+              # ユニット 6 で変える 3 ファイル（step1〜3 の共通）
+              cp solution/step1/package.json solution/step1/console-extensions.json "$work/"
+              cp solution/step1/HandsonTab.tsx "$work/src/"
+              # step2、step3 はタブの中身だけを差し替える
+              if [ "${{ matrix.step }}" != step1 ]; then
+                cp "solution/${{ matrix.step }}/HandsonTab.tsx" "$work/src/"
+              fi
+              ;;
+          esac
+          echo "WORK=$work" >> "$GITHUB_ENV"
+
+      - name: npm ci
+        working-directory: ${{ env.WORK }}
+        run: npm ci --no-audit --no-fund
+
+      - name: npm run build
+        working-directory: ${{ env.WORK }}
+        run: npm run build

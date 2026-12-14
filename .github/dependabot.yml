@@ -1,0 +1,26 @@
+# 依存の更新の設定。
+# コンソールと共有するライブラリは、コンソール（4.22）の版に合わせて固定しているので、更新しない。
+# 実行時はコンソールが持っている版が使われ、プラグインには同梱されない。
+version: 2
+updates:
+  - package-ecosystem: npm
+    # package-lock.json があるのは step0 だけ。step1 の package.json は step0 の lock を前提にしている
+    directory: /solution/step0
+    schedule:
+      interval: monthly
+    groups:
+      build-tools:
+        patterns: ["*"]
+    ignore:
+      # コンソールと共有するもの
+      - dependency-name: "react"
+      - dependency-name: "react-dom"
+      - dependency-name: "@types/react"
+      - dependency-name: "react-router"
+      - dependency-name: "react-i18next"
+      - dependency-name: "i18next"
+      - dependency-name: "@patternfly/*"
+      - dependency-name: "@openshift-console/*"
+      # 1.16 系はビルドに使う UBI9 のイメージで動かなかった（ユニット 4）
+      - dependency-name: "@swc/core"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
