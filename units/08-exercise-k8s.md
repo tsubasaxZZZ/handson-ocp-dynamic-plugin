@@ -25,7 +25,7 @@
 | 変更 | なぜ |
 |---|---|
 | ① 使うフィールドだけの型 `VMI` を作る | `useK8sWatchResource<VMI>` に渡して、`vmi.status.phase` などを型付きで扱うため |
-| ② `useK8sWatchResource` で VMI を取る | VM と同じ namespace・名前で取る。watch なので、変化が自動で反映される |
+| ② `useK8sWatchResource` で VMI を取る | VM と同じ namespace・名前で絞った一覧として取る（止まっていて VMI が無いときに、エラーではなく空になる。ユニット 7）。watch なので、変化が自動で反映される |
 | ③ `DescriptionList` で値を並べる | 「項目名：値」を、コンソールと同じ見た目で並べる |
 
 1. `src/HandsonTab.tsx` を、次の内容に置き換えます。
@@ -56,12 +56,15 @@ const HandsonTab = ({ obj }: PageComponentProps) => {
   const namespace = obj?.metadata?.namespace;
   const name = obj?.metadata?.name;
 
-  // VM と同じ名前の VMI を watch する。値が変われば自動で再描画される
-  const [vmi, loaded, loadError] = useK8sWatchResource<VMI>({
+  // VM と同じ名前の VMI を watch する。値が変われば自動で再描画される。
+  // 名前で 1 つ取るのではなく、名前で絞った一覧で取る（VMI が無いときに、エラーではなく空の一覧になる。ユニット 7）
+  const [vmis, loaded, loadError] = useK8sWatchResource<VMI[]>({
     groupVersionKind: { group: 'kubevirt.io', version: 'v1', kind: 'VirtualMachineInstance' },
     namespace,
-    name,
+    isList: true,
+    fieldSelector: `metadata.name=${name}`,
   });
+  const vmi = vmis?.[0];
 
   return (
     <PageSection>
@@ -110,7 +113,8 @@ export default HandsonTab;
    | 部分 | 意味 |
    |---|---|
    | `type VMI = K8sResourceCommon & { status?: … }` | ① 使うフィールドだけの型 |
-   | `const [vmi, loaded, loadError] = useK8sWatchResource<VMI>({ … })` | ② VMI を取る。3 つ目の戻り値（`loadError`）も受け取る |
+   | `const [vmis, loaded, loadError] = useK8sWatchResource<VMI[]>({ … })` | ② VMI を、名前で絞った一覧として取る（`isList: true` と `fieldSelector`）。3 つ目の戻り値（`loadError`）も受け取る |
+   | `const vmi = vmis?.[0]` | 一覧の先頭が VMI。止まっていれば一覧が空なので `undefined` |
    | `loadError ? '読み込めません…' : !loaded ? '読み込み中' : …` | 権限が無いなどで取れなければその案内、取り終わる前は「読み込み中」、取れたのに VMI が無ければ「停止中」 |
    | `vmi?.status?.guestOSInfo?.prettyName ?? '…'` | guest agent が報告していなければ、代わりの文字を出す |
    | `<DescriptionList isHorizontal>` | ③ 項目名と値を横に並べる |
@@ -156,7 +160,7 @@ export default HandsonTab;
    oc patch vm <VM 名> -n <namespace> --type=merge -p '{"spec":{"runStrategy":"Halted"}}'
    ```
 
-   **再読み込みしなくても**、数秒で状態が「停止中（VMI なし）」、ノードとゲスト OS が「-」に変わることを確かめます。
+   **再読み込みしなくても**、数秒で状態が「停止中（VMI なし）」、ノードとゲスト OS が「-」に変わることを確かめます（途中で一瞬 `Succeeded` などが出ることがあります）。
 
 4. VM を起動し直し、表示が戻ることを確かめます（ゲスト OS は、guest agent が起動して報告するまで少しかかります）。
 
