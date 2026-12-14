@@ -64,17 +64,17 @@ kubevirt-plugin はタブ名を内部の識別子として使うので、重な�
 
 ---
 
-**5. `const [vmi, loaded, loadError] = useK8sWatchResource(...)` で、VM が止まっているとき、各値はどうなりますか。**
+**5. ユニット 8 のように VMI を名前で絞った一覧で取る（`const [vmis, loaded, loadError] = useK8sWatchResource({ isList: true, fieldSelector: … })`）とき、VM が止まっていると、各値はどうなりますか。**
 
-- a. `vmi` は空、`loaded` は `false`
-- b. `vmi` は空、`loaded` は `true`
+- a. `vmis` は空、`loaded` は `false`
+- b. `vmis` は空、`loaded` は `true`
 - c. `loadError` にエラーが入る
 
 <details><summary>▶ 答え</summary>
 
-**b. `vmi` は空、`loaded` は `true`**
+**b. `vmis` は空、`loaded` は `true`**
 
-取りに行った結果「VMI が無い」と分かった状態です。`loaded` が `false` なのは取っている途中のとき（a）、`loadError` に入るのは権限が無いなどのとき（c）です。表示を「読み込み中」と「停止中」で分けられるのは、このためです。（ユニット 7）
+取りに行った結果「VMI が無い」と分かった状態です。`loaded` が `false` なのは取っている途中のときと、エラーのとき（a）です。`loadError` に入るのは権限が無いなどのとき（c）です。なお、`name` で 1 つだけ取ると、VMI が無いときは 404 のエラーが `loadError` に入ります。止まることがある VMI を一覧で取るのは、このためです。（ユニット 7）
 </details>
 
 ---

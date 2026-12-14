@@ -29,12 +29,15 @@ const HandsonTab = ({ obj }: PageComponentProps) => {
   const namespace = obj?.metadata?.namespace;
   const name = obj?.metadata?.name;
 
-  // VM と同じ名前の VMI を watch する。値が変われば自動で再描画される
-  const [vmi, loaded, loadError] = useK8sWatchResource<VMI>({
+  // VM と同じ名前の VMI を watch する。値が変われば自動で再描画される。
+  // 名前で 1 つ取るのではなく、名前で絞った一覧で取る（VMI が無いときに、エラーではなく空の一覧になる。ユニット 7）
+  const [vmis, loaded, loadError] = useK8sWatchResource<VMI[]>({
     groupVersionKind: { group: 'kubevirt.io', version: 'v1', kind: 'VirtualMachineInstance' },
     namespace,
-    name,
+    isList: true,
+    fieldSelector: `metadata.name=${name}`,
   });
+  const vmi = vmis?.[0];
 
   // 直近 5 分の CPU 使用量（コア数）を Prometheus に聞く。namespace を渡すと、その namespace を
   // 見られる人なら管理者でなくても使える API（テナンシー）を通る。
