@@ -28,7 +28,7 @@ dynamic plugin は、**OpenShift の Web コンソールに、あとから画面
 | `console.action/provider` | リソースの「アクション」メニューに操作を足す |
 | `console.dashboards/card` | 概要ダッシュボードにカードを足す |
 
-拡張タイプは 100 種類近くあります。一覧は、SDK の[拡張タイプのドキュメント](https://github.com/openshift/console/blob/main/frontend/packages/console-dynamic-plugin-sdk/docs/console-extensions.md)にあります。
+拡張タイプは、4.22 の SDK で 78 種類あります。一覧は、SDK の[拡張タイプのドキュメント](https://github.com/openshift/console/blob/main/frontend/packages/console-dynamic-plugin-sdk/docs/console-extensions.md)にあります。
 
 ## どうやって読み込まれるか
 
